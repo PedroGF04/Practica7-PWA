@@ -1,0 +1,510 @@
+/*
+=====================================
+  Importación de Fuente (Terminal Sci-Fi)
+=====================================
+*/
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap');
+
+/*
+=====================================
+  Variables - Paleta "Astral Express / SEKAI"
+=====================================
+*/
+:root {
+    /* Espacio profundo y luces de neón */
+    --neon-cyan: #00f2fe;
+    --neon-pink: #f093fb;
+    --glass-bg: rgba(10, 12, 25, 0.65);
+    --glass-border: rgba(0, 242, 254, 0.15);
+    --text-main: #e2e8f0;
+    --text-muted: #64748b;
+    
+    /* Rarezas Gacha */
+    --rarity-r-color: #4facfe;
+    --rarity-r-bg: rgba(79, 172, 254, 0.08);
+    
+    --rarity-sr-color: #b388ff;
+    --rarity-sr-glow: rgba(179, 136, 255, 0.5);
+    
+    --rarity-ssr-color: #ffd700;
+    --rarity-ssr-glow: rgba(255, 215, 0, 0.6);
+
+    --delete-btn: rgba(244, 67, 54, 0.8);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+/*
+=====================================
+  Fondo Animado: Espacio Profundo (Grid Destruido)
+=====================================
+*/
+body {
+    background-color: #05050a;
+    background-image: 
+        /* 1. Luces de nebulosa (Morado y Cian) */
+        radial-gradient(circle at 15% 50%, rgba(179, 136, 255, 0.15), transparent 60%),
+        radial-gradient(circle at 85% 30%, rgba(0, 242, 254, 0.15), transparent 60%),
+        
+        /* 2. Capa Frontal: Tile gigante (600px) - ¡SÚPER POBLADO CON 11 ESTRELLAS BRILLANTES! */
+        radial-gradient(circle at 15% 25%, rgba(255,255,255,0.9) 1px, transparent 1px),
+        radial-gradient(circle at 75% 12%, rgba(255,255,255,0.8) 1px, transparent 1px),
+        radial-gradient(circle at 45% 65%, rgba(255,255,255,1) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 88% 85%, rgba(255,255,255,0.7) 1px, transparent 1px),
+        radial-gradient(circle at 25% 95%, rgba(255,255,255,0.9) 1px, transparent 1px),
+        /* Nuevas estrellas frontales */
+        radial-gradient(circle at 5% 50%, rgba(255,255,255,0.8) 1px, transparent 1px),
+        radial-gradient(circle at 30% 10%, rgba(255,255,255,1.0) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 50% 30%, rgba(255,255,255,0.7) 1px, transparent 1px),
+        radial-gradient(circle at 95% 40%, rgba(255,255,255,0.9) 1px, transparent 1px),
+        radial-gradient(circle at 10% 80%, rgba(255,255,255,0.8) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 60% 90%, rgba(255,255,255,1.0) 1px, transparent 1px),
+
+        /* 3. Capa Trasera: Tile mediano (400px) - ¡MEGA POBLADO CON 16 ESTRELLAS TENUES! */
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,0.4) 1px, transparent 1px),
+        radial-gradient(circle at 82% 45%, rgba(255,255,255,0.3) 1px, transparent 1px),
+        radial-gradient(circle at 35% 75%, rgba(255,255,255,0.5) 1px, transparent 1px),
+        radial-gradient(circle at 60% 92%, rgba(255,255,255,0.4) 1px, transparent 1px),
+        /* Nuevas estrellas traseras */
+        radial-gradient(circle at 50% 5%, rgba(255,255,255,0.3) 1px, transparent 1px),
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,0.2) 1px, transparent 1px),
+        radial-gradient(circle at 15% 35%, rgba(255,255,255,0.5) 1px, transparent 1px),
+        radial-gradient(circle at 70% 55%, rgba(255,255,255,0.4) 1px, transparent 1px),
+        radial-gradient(circle at 25% 60%, rgba(255,255,255,0.3) 1px, transparent 1px),
+        radial-gradient(circle at 85% 70%, rgba(255,255,255,0.2) 1px, transparent 1px),
+        radial-gradient(circle at 40% 85%, rgba(255,255,255,0.5) 1px, transparent 1px),
+        radial-gradient(circle at 5% 95%, rgba(255,255,255,0.3) 1px, transparent 1px),
+        radial-gradient(circle at 98% 98%, rgba(255,255,255,0.4) 1px, transparent 1px),
+        radial-gradient(circle at 55% 40%, rgba(255,255,255,0.3) 1px, transparent 1px),
+        radial-gradient(circle at 20% 5%, rgba(255,255,255,0.2) 1px, transparent 1px),
+        radial-gradient(circle at 75% 25%, rgba(255,255,255,0.4) 1px, transparent 1px);
+        
+    background-size: 
+        /* Debes asegurarte de tener exactamente el mismo número de comas que arriba */
+        100% 100%, 100% 100%, /* Nebulosas (2) */
+        600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, /* Capa Frontal (11) */
+        400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px; /* Capa Trasera (16) */
+        
+    background-position: 
+        0 0, 0 0, 
+        0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+        0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+        
+    animation: space-drift 120s linear infinite;
+    
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Animación Parallax Parallax ultra-suave (Debemos actualizar el número de comas aquí también) */
+@keyframes space-drift {
+    from {
+        background-position: 
+            0% 50%, 100% 50%, 
+            0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px,
+            0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+    }
+    to {
+        background-position: 
+            0% 50%, 100% 50%, 
+            /* Capa Frontal (Mover 600px - Rápido) - 11 copias */
+            600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px, 600px 600px,
+            /* Capa Trasera (Mover 400px - Lento) - 16 copias */
+            400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px, 400px 400px;
+    }
+}
+
+/*
+=====================================
+  Contenedores Glassmorphism (Efecto Cristal Flotante)
+=====================================
+*/
+header {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+header h1 {
+    background: -webkit-linear-gradient(0deg, var(--neon-cyan), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-top: 5px;
+}
+
+main {
+    width: 100%;
+    max-width: 600px;
+    /* El truco del cristal: color semi-transparente + desenfoque */
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid var(--glass-border);
+    padding: 25px;
+    border-radius: 12px;
+    /* Sombra exterior para separar del fondo y sombra interior para el reflejo del cristal */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 0 20px rgba(0, 242, 254, 0.05);
+}
+
+/*
+=====================================
+  Terminal de Perfil (Estadísticas)
+=====================================
+*/
+#player-profile {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Línea decorativa estilo sci-fi */
+#player-profile::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+    height: 2px;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+#player-profile h3 {
+    font-size: 1.6rem;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+}
+
+.exp-container {
+    width: 100%;
+    height: 14px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    margin: 12px 0;
+    overflow: hidden;
+    /* Glow detrás de la barra vacía */
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+#exp-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+    width: 0%; 
+    transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 0 15px var(--neon-pink);
+}
+
+#exp-text {
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/*
+=====================================
+  Panel de Input (Nueva Misión)
+=====================================
+*/
+#input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#new-task, #task-rarity {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-main);
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+#new-task:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+}
+
+#task-rarity option {
+    background-color: #0b0c10;
+    color: white;
+}
+
+#add-task-btn {
+    padding: 12px 20px;
+    background: rgba(0, 242, 254, 0.1);
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+#add-task-btn:hover {
+    background: var(--neon-cyan);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-cyan);
+    transform: scale(1.02);
+}
+
+/*
+=====================================
+  Lista de Misiones y Rarezas
+=====================================
+*/
+h2 {
+    color: var(--text-main);
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#task-list {
+    list-style: none;
+}
+
+#task-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    backdrop-filter: blur(5px);
+    border: 1px solid transparent;
+}
+
+#task-list li:hover {
+    transform: translateX(5px);
+}
+
+.task-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    cursor: pointer;
+    padding-right: 15px;
+}
+
+.task-status {
+    font-size: 1.4em;
+    margin-right: 12px;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+}
+
+.task-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    word-break: break-word; 
+}
+
+/* --- RAREZA R (Normal - Tech Blue) --- */
+.rarity-R { 
+    background: linear-gradient(90deg, var(--rarity-r-bg), rgba(0,0,0,0.4));
+    border-left: 4px solid var(--rarity-r-color) !important; 
+    border-top: 1px solid rgba(79, 172, 254, 0.2) !important;
+}
+
+/* --- RAREZA SR (Rara - Neón Morado tipo Escenario) --- */
+.rarity-SR { 
+    background: radial-gradient(circle at 100% 50%, rgba(179, 136, 255, 0.15) 0%, rgba(0,0,0,0.6) 80%);
+    border-left: 4px solid var(--rarity-sr-color) !important; 
+    border-top: 1px solid rgba(179, 136, 255, 0.3) !important;
+    animation: pulse-sr 2.5s infinite alternate;
+}
+
+@keyframes pulse-sr {
+    from { box-shadow: 0 0 5px var(--rarity-sr-glow); }
+    to { box-shadow: 0 0 15px var(--rarity-sr-glow); }
+}
+
+/* --- RAREZA SSR (Épica - Polvo Estelar Dorado) --- */
+.rarity-SSR { 
+    border-left: 4px solid var(--rarity-ssr-color) !important; 
+    border-top: 1px solid rgba(255, 215, 0, 0.4) !important;
+    color: #fff;
+    /* Efecto de Polvo Estelar / Stardust animado en el fondo */
+    background: 
+        linear-gradient(90deg, rgba(255, 215, 0, 0.15) 0%, rgba(0,0,0,0.6) 100%),
+        repeating-linear-gradient(45deg, rgba(255,215,0,0.05) 0px, rgba(255,215,0,0.05) 2px, transparent 2px, transparent 15px);
+    background-size: 200% 200%;
+    animation: stardust 3s linear infinite, pulse-ssr 2s infinite alternate;
+}
+
+@keyframes stardust {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 50px 50px; }
+}
+
+@keyframes pulse-ssr {
+    from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+    to { box-shadow: 0 0 25px rgba(255, 215, 0, 0.7); }
+}
+
+/* --- ESTADO COMPLETADO --- */
+#task-list li.completed {
+    opacity: 0.4;
+    filter: grayscale(100%);
+    animation: none; /* Apagamos las luces cuando se completa */
+    background: rgba(255,255,255,0.05);
+    border-color: transparent !important;
+    box-shadow: none;
+}
+
+#task-list li.completed .task-text {
+    color: var(--text-muted);
+    font-style: italic;
+    text-decoration: line-through;
+}
+
+/*
+=====================================
+  Botón Eliminar (Estilo Advertencia)
+=====================================
+*/
+#task-list button {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    z-index: 2; /* Para que quede por encima de las animaciones del fondo */
+}
+
+#task-list button:hover {
+    background-color: var(--delete-btn);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 0 15px var(--delete-btn);
+}
+
+/*
+=====================================
+  Responsivo
+=====================================
+*/
+/*
+=====================================
+  Responsivo
+=====================================
+*/
+@media (max-width: 900px) {
+    /* Ocultar el arte en pantallas sin espacio horizontal */
+    .character-art {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    #input-area {
+        flex-direction: column;
+    }
+    #task-rarity, #add-task-btn {
+        width: 100%;
+    }
+    header h1 {
+        font-size: 2.2rem;
+    }
+}
+
+/*
+=====================================
+  Marcos de Personaje (Estilo Avatar/Comunicador)
+=====================================
+*/
+.character-art {
+    position: fixed;
+    bottom: 10%; /* Elevados un poco del suelo */
+    width: 180px; /* Tamaño fijo para que no dominen la pantalla */
+    height: 180px;
+    z-index: 5;
+    pointer-events: none;
+    transition: all 0.4s ease;
+}
+
+.character-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Brillo de neón circular alrededor del avatar */
+    filter: drop-shadow(0 0 15px var(--neon-cyan));
+    /* Un ligero balanceo para que parezca que flotan */
+    animation: float-avatar 4s ease-in-out infinite;
+}
+
+.character-left {
+    left: 5%;
+}
+
+.character-right {
+    right: 5%;
+}
+
+/* Animación de flotación suave */
+@keyframes float-avatar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Ajuste para que el panel central no se vea apretado */
+main {
+    position: relative;
+    z-index: 10;
+    margin-top: 20px;
+}
+
+/* =====================================
+  Responsivo: Ocultar si la pantalla es pequeña
+=====================================
+*/
+@media (max-width: 1100px) {
+    .character-art {
+        display: none; /* Los quitamos en pantallas medianas/pequeñas para que no tapen el texto */
+    }
+}

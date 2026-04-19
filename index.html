@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Tareas Offline (CRUD)</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <div class="character-art character-left">
+        <img src="danko.jpg" alt="Personaje Izquierdo">
+    </div>
+
+    <div class="character-art character-right">
+        <img src="phai.jpg" alt="Personaje Derecho">
+    </div>
+    <header>
+        <h1>Lista de Misiones PWA <br>✨🚂✨</h1>
+        <p>Funcionalidad completa de Crear, Leer, Actualizar (Completar) y Eliminar, ¡funciona sin conexión!</p>
+    </header>
+
+    <main>
+        <div id="player-profile">
+            <h3>Nivel <span id="player-level">1</span></h3>
+            <div class="exp-container">
+                <div id="exp-bar"></div>
+            </div>
+            <p id="exp-text">0 / 100 EXP</p>
+        </div>
+
+        <div id="input-area">
+            <input type="text" id="new-task" placeholder="Nueva misión...">
+            <select id="task-rarity">
+                <option value="R">R (Normal)</option>
+                <option value="SR">SR (Difícil)</option>
+                <option value="SSR">SSR (Épica)</option>
+            </select>
+            <button id="add-task-btn">Aceptar Misión</button>
+        </div>
+
+        <h2>Misiones Activas</h2>
+        <ul id="task-list"></ul>
+    </main>
+
+    <script src="app.js"></script>
+    
+    <script>
+        // Verificamos si el navegador soporta Service Workers
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                // Registramos el Service Worker ubicado en la raíz
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('✅ Service Worker registrado con éxito:', registration);
+                    })
+                    .catch(error => {
+                        console.log('❌ Falló el registro del Service Worker:', error);
+                    });
+            });
+        } else {
+            console.log('Este navegador no soporta Service Workers. La funcionalidad offline estará limitada.');
+        }
+    </script>
+</body>
+</html>
